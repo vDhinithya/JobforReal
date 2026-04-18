@@ -26,6 +26,7 @@ public class Utilities {
         update.inc("seq",1); // increment by one
         FindAndModifyOptions options = new FindAndModifyOptions();
         options.returnNew(true);
+        options.upsert(true);
         Sequence seq = mongoOperations.findAndModify(query, update,options, Sequence.class);
 
         if (seq == null) throw new JobPortalException("Unable to get sequence id for key: "+key);

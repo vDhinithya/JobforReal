@@ -29,6 +29,9 @@ public class ExceptionControllerAdvice {
     @ExceptionHandler(JobPortalException.class)
     public ResponseEntity<ErrorInfo> generalException(JobPortalException exception) {
         String msg = environment.getProperty(exception.getMessage());
+        if (msg == null){
+            msg = exception.getMessage();
+        }
         ErrorInfo error = new ErrorInfo(msg, HttpStatus.INTERNAL_SERVER_ERROR.value(), LocalDateTime.now());
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }

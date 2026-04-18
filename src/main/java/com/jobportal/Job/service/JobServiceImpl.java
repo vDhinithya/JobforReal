@@ -24,7 +24,7 @@ public class JobServiceImpl implements JobService{
     @Override
     public JobDTO postJob(JobDTO jobDTO) throws JobPortalException {
 
-        if(jobDTO.getId() == 0){
+        if(jobDTO.getId() == null || jobDTO.getId() == 0){
             jobDTO.setId(Utilities.getNextSequence("jobs"));
             jobDTO.setPostTime(LocalDateTime.now());
             NotificationDTO notificationDto = new NotificationDTO();
