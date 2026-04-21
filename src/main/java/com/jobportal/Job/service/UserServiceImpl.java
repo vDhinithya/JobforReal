@@ -89,6 +89,10 @@ public class UserServiceImpl implements UserService{
         notificationService.sendNotification(notificationDto);
         return new ResponseDTO("Password changed successfully");
     }
+    @Override
+    public UserDTO getUserByEmail(String email) throws JobPortalException {
+        return userRepository.findByEmail(email).orElseThrow(()-> new JobPortalException("USER_NOT_FOUND")).toDTO();
+    }
     @Scheduled(fixedRate = 60000) // to execute every 1 minute
     public void removeExpiredOTPs() {
 

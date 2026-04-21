@@ -1,5 +1,5 @@
 package com.jobportal.Job.dto;
 
 public enum AccountType {
-    APPLICANT, EMPLOYER
+    APPLICANT, EMPLOYER, ADMIN
 }
